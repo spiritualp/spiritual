@@ -1,0 +1,959 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشيخ الروحاني نصار الحربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --gold: #B8860B;
+  --gold-light: #DAA520;
+  --gold-bright: #FFD700;
+  --gold-dark: #8B6914;
+  --gold-gradient: linear-gradient(135deg, #B8860B 0%, #FFD700 50%, #B8860B 100%);
+  --black: #000000;
+  --black-light: #0a0a0a;
+  --black-card: #111111;
+  --black-border: #1a1a1a;
+  --bg-pattern: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--black);
+  color: var(--gold);
+  overflow-x: hidden;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(184, 134, 11, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(218, 165, 32, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(139, 105, 20, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Geometric pattern overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(184,134,11,0.02) 80px, rgba(184,134,11,0.02) 81px),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(184,134,11,0.02) 80px, rgba(184,134,11,0.02) 81px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ TOP NAVIGATION BAR ============ */
+.top-bar {
+  background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(0,0,0,0.95) 100%);
+  border-bottom: 2px solid var(--gold-dark);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.top-bar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-bar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-bar-logo i {
+  font-size: 22px;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.top-bar-logo span {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.top-bar-contact a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(37, 211, 102, 0.3);
+}
+
+.top-bar-contact a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+}
+
+/* ============ HERO SECTION ============ */
+.hero {
+  padding: 50px 0 30px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '✦';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  color: var(--gold-dark);
+  opacity: 0.5;
+  animation: pulse-star 2s infinite;
+}
+
+@keyframes pulse-star {
+  0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.8; transform: translateX(-50%) scale(1.2); }
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 24px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 50px;
+  font-size: 13px;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  animation: fadeInDown 0.8s ease;
+  background: rgba(184, 134, 11, 0.05);
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  animation: fadeInUp 1s ease;
+  text-shadow: none;
+}
+
+.hero h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(22px, 4.5vw, 36px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.4;
+  margin-bottom: 16px;
+  animation: fadeInUp 1.2s ease;
+}
+
+.hero-subtitle {
+  font-size: clamp(15px, 3vw, 18px);
+  color: var(--gold-dark);
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
+  animation: fadeInUp 1.4s ease;
+}
+
+.hero-divider {
+  width: 120px;
+  height: 2px;
+  background: var(--gold-gradient);
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+.hero-divider::before {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 12px;
+  background: var(--black);
+  padding: 0 10px;
+}
+
+/* Main CTA */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 25px;
+  animation: fadeInUp 1.6s ease;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--gold-gradient);
+  color: var(--black);
+  font-weight: 800;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.4);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184, 134, 11, 0.6);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid var(--gold-dark);
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(184, 134, 11, 0.1);
+  border-color: var(--gold);
+}
+
+/* ============ STATS BAR ============ */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 30px 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px 10px;
+  border: 1px solid rgba(184, 134, 11, 0.15);
+  border-radius: 16px;
+  background: rgba(184, 134, 11, 0.03);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  border-color: var(--gold-dark);
+  background: rgba(184, 134, 11, 0.06);
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  font-family: 'Amiri', serif;
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 700;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--gold-dark);
+  margin-top: 4px;
+}
+
+/* ============ SECTION HEADERS ============ */
+.section-header {
+  text-align: center;
+  padding: 40px 0 30px;
+}
+
+.section-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 700;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--gold-dark);
+  font-size: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: var(--gold-gradient);
+  margin: 14px auto 0;
+  border-radius: 2px;
+}
+
+/* ============ MAIN IMAGE (FIRST) ============ */
+.main-image-section {
+  padding: 10px 0 30px;
+}
+
+.main-image-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--gold-dark);
+  box-shadow: 0 10px 60px rgba(184, 134, 11, 0.15);
+  animation: fadeInUp 1s ease;
+}
+
+.main-image-wrapper img {
+  width: 100%;
+  display: block;
+}
+
+.main-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 20px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+}
+
+.main-image-overlay h3 {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* ============ SERVICES GRID ============ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding-bottom: 30px;
+}
+
+.service-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  background: var(--black-card);
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.15s; }
+.service-card:nth-child(3) { animation-delay: 0.2s; }
+.service-card:nth-child(4) { animation-delay: 0.25s; }
+.service-card:nth-child(5) { animation-delay: 0.3s; }
+.service-card:nth-child(6) { animation-delay: 0.35s; }
+.service-card:nth-child(7) { animation-delay: 0.4s; }
+.service-card:nth-child(8) { animation-delay: 0.45s; }
+.service-card:nth-child(9) { animation-delay: 0.5s; }
+.service-card:nth-child(10) { animation-delay: 0.55s; }
+.service-card:nth-child(11) { animation-delay: 0.6s; }
+
+.service-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(184, 134, 11, 0.2);
+}
+
+.service-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card-info {
+  padding: 16px 18px;
+}
+
+.service-card-info h3 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+  text-shadow: 0 1px 8px rgba(255, 215, 0, 0.3);
+}
+
+.service-card-info p {
+  font-size: clamp(14px, 3vw, 17px);
+  color: var(--gold-light);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* ============ CONTACT BANNER ============ */
+.contact-banner {
+  margin: 20px 0 40px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.08) 0%, rgba(139, 105, 20, 0.04) 100%);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  text-align: center;
+}
+
+.contact-banner h3 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.contact-banner p {
+  color: var(--gold-dark);
+  font-size: 15px;
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+
+.contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  direction: ltr;
+  margin: 16px 0;
+  letter-spacing: 1px;
+}
+
+.contact-phone i {
+  font-size: 20px;
+  color: #25D366;
+}
+
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  padding: 30px 0 100px;
+  border-top: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.footer-logo {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.footer p {
+  color: var(--gold-dark);
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ============ WHATSAPP FLOAT ============ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 999;
+  animation: bounceIn 1s ease 2s both;
+}
+
+.whatsapp-float a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(37, 211, 102, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.whatsapp-float a:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 32px rgba(37, 211, 102, 0.7);
+}
+
+.whatsapp-float .pulse-ring {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  color: var(--gold);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--gold-dark);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float a:hover + .whatsapp-tooltip,
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.08); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-item {
+    padding: 14px 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .whatsapp-float {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .whatsapp-float a {
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+  }
+
+  .top-bar-logo span {
+    font-size: 15px;
+  }
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* ============ SPARKLE PARTICLES ============ */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  opacity: 0;
+  animation: sparkle-float 6s infinite;
+}
+
+@keyframes sparkle-float {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.2; }
+  100% { opacity: 0; transform: translateY(-20px) scale(1); }
+}
+</style>
+</head>
+<body>
+
+<!-- Sparkle Particles -->
+<div class="sparkle-container" id="sparkles"></div>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-logo">
+      <i class="fas fa-star-and-crescent"></i>
+      <span>الشيخ نصار الحربي</span>
+    </div>
+    <div class="top-bar-contact">
+      <a href="https://wa.me/96654035795" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+        تواصل الآن
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">✦ العلاج الروحاني المضمون ✦</div>
+    <h1>مرحباً بكم</h1>
+    <h2>الشيخ الروحاني نصار الحربي</h2>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+      خبرة تمتد لأكثر من ٢٠ عاماً في العلاج الروحاني وفك السحر وجلب الحبيب وعلاج العين والحسد بإذن الله تعالى
+    </p>
+    <div class="hero-cta">
+      <a href="https://wa.me/96654035795" target="_blank" rel="noopener noreferrer" class="btn-gold">
+        <i class="fab fa-whatsapp"></i>
+        تواصل عبر واتساب
+      </a>
+      <a href="#services" class="btn-outline">
+        <i class="fas fa-eye"></i>
+        تصفح الخدمات
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="container">
+  <div class="stats-bar reveal">
+    <div class="stat-item">
+      <span class="stat-number">+٢٠</span>
+      <span class="stat-label">سنة خبرة</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">+٥٠٠٠</span>
+      <span class="stat-label">حالة ناجحة</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">+٣٠</span>
+      <span class="stat-label">دولة حول العالم</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Image -->
+<div class="container">
+  <div class="main-image-section reveal">
+    <div class="main-image-wrapper">
+      <img src="https://pfst.cf2.poecdn.net/base/image/deae84621e83da8505377c2e709abad656c0b009bbcd5744b365ec8ae7b78e79?w=768&amp;h=1080" alt="الشيخ الروحاني نصار الحربي">
+      <div class="main-image-overlay">
+        <h3>✦ الشيخ الروحاني نصار الحربي ✦</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Services Section -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>خدماتنا الروحانية</h2>
+      <p>جميع الأعمال الروحانية مضمونة بإذن الله تعالى</p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="services-grid">
+      <!-- تنزيل الأموال FIRST -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/4f228c45dd611b13482d1a811d2aa630ff1b3420e3cb3011b5c22864a2b2df13?w=768&amp;h=432" alt="تنزيل الأموال">
+        <div class="service-card-info">
+          <h3>تنزيل الأموال</h3>
+          <p>جلب الرزق وفتح أبواب المال بإذن الله</p>
+        </div>
+      </div>
+
+      <!-- فك السحر السفلي -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/df4133b5e4846758a1cff0a088b6762f8bf547648a13648fd3a1c0cace44c009?w=768&amp;h=432" alt="فك السحر السفلي">
+        <div class="service-card-info">
+          <h3>فك السحر السفلي</h3>
+          <p>إبطال جميع أنواع السحر والأعمال السفلية</p>
+        </div>
+      </div>
+
+      <!-- جلب الحبيب بالشمع -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/984b4e41da54eed820ed7f6efaf95fcef16864d57f425d31f1ccc37be25b1ff8?w=768&amp;h=432" alt="جلب الحبيب بالشمع">
+        <div class="service-card-info">
+          <h3>جلب الحبيب بالشمع</h3>
+          <p>جلب الحبيب والمحبوب بأقوى الطرق الروحانية</p>
+        </div>
+      </div>
+
+      <!-- جلب الحبيب العنيد -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/66fa8939e6be1de8132402fce8e6fc5a43b8b1b61d402b706dbdd4231c9e0564?w=768&amp;h=432" alt="جلب الحبيب العنيد">
+        <div class="service-card-info">
+          <h3>جلب الحبيب العنيد</h3>
+          <p>جلب الحبيب مهما كان عنيداً أو بعيداً</p>
+        </div>
+      </div>
+
+      <!-- طلاسم روحانية -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/5f60c8ba587c33f8ca21ecd00398ae4fd81a8a1c91cfdf066ec10478d2003191?w=768&amp;h=432" alt="طلاسم روحانية مفعلة">
+        <div class="service-card-info">
+          <h3>طلاسم روحانية مفعّلة</h3>
+          <p>طلاسم مجربة ومخدومة لكافة الأغراض</p>
+        </div>
+      </div>
+
+      <!-- خواتم روحانية -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/7fbc8e69aca9b53fced5a64d6cc45a9225e3b3be366d234139eb57390b157025?w=768&amp;h=432" alt="خواتم روحانية مخدمة">
+        <div class="service-card-info">
+          <h3>خواتم روحانية مخدّمة</h3>
+          <p>خواتم روحانية مخدومة بالقراءات والأذكار</p>
+        </div>
+      </div>
+
+      <!-- رد المطلقة -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/521d6637f228718f4a063a3adbe4cf85a9efd0b72d8ca883a308b369f6e18c3e?w=768&amp;h=432" alt="رد المطلقة">
+        <div class="service-card-info">
+          <h3>ردّ المطلقة</h3>
+          <p>إعادة المطلقة لزوجها بالمحبة والود</p>
+        </div>
+      </div>
+
+      <!-- جلب النساء للنكاح -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/46343bda7111866eabbeaef63b46dfbff21cf38e99e787338b866119abecc211?w=768&amp;h=432" alt="جلب النساء للنكاح">
+        <div class="service-card-info">
+          <h3>جلب النساء للنكاح</h3>
+          <p>تسهيل الزواج وجلب النصيب بإذن الله</p>
+        </div>
+      </div>
+
+      <!-- علاج العين والحسد -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/58b6ad3df00c8e20f061e50e46cfdf98627c21bd88dfb588320d3ec26e2167c1?w=768&amp;h=432" alt="علاج العين والحسد">
+        <div class="service-card-info">
+          <h3>علاج العين والحسد</h3>
+          <p>علاج العين والحسد والمس بالرقية الشرعية</p>
+        </div>
+      </div>
+
+      <!-- إخضاع الحبيب -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/dd22a4100253e6704f598aa6847594e182ad616db3f45461fab622c8d82e09be?w=768&amp;h=432" alt="إخضاع الحبيب وتطويعه">
+        <div class="service-card-info">
+          <h3>إخضاع الحبيب وتطويعه</h3>
+          <p>جعل الحبيب مطيعاً خاضعاً بالمحبة</p>
+        </div>
+      </div>
+
+      <!-- حل الخلافات الزوجية -->
+      <div class="service-card reveal">
+        <img src="https://pfst.cf2.poecdn.net/base/image/73de230f499fe1bf583e6117f7a16d9e6bcb399fbfcc8398e98e9d0511c8c863?w=768&amp;h=432" alt="حل الخلافات الزوجية">
+        <div class="service-card-info">
+          <h3>حل الخلافات الزوجية</h3>
+          <p>إصلاح ذات البين وحل المشاكل الأسرية</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Banner -->
+<div class="container">
+  <div class="contact-banner reveal">
+    <h3>✦ تواصل مع الشيخ نصار الحربي ✦</h3>
+    <p>للاستفسار والحجز والمتابعة تواصل مباشرة عبر واتساب</p>
+    <div class="contact-phone">
+      <i class="fab fa-whatsapp"></i>
+      <span>+966 54 035 795</span>
+    </div>
+    <br>
+    <a href="https://wa.me/96654035795" target="_blank" rel="noopener noreferrer" class="btn-gold">
+      <i class="fab fa-whatsapp"></i>
+      ابدأ المحادثة الآن
+    </a>
+  </div>
+</div>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">✦ الشيخ الروحاني نصار الحربي ✦</div>
+    <p>جميع الحقوق محفوظة © ٢٠٢٦</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <div class="pulse-ring"></div>
+  <a href="https://wa.me/96654035795" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <div class="whatsapp-tooltip">تواصل واتساب</div>
+</div>
+
+<script>
+/* ========== SCROLL REVEAL ========== */
+function revealOnScroll() {
+  var reveals = document.querySelectorAll('.reveal');
+  for (var i = 0; i < reveals.length; i++) {
+    var windowHeight = window.innerHeight;
+    var elementTop = reveals[i].getBoundingClientRect().top;
+    var revealPoint = 120;
+    if (elementTop < windowHeight - revealPoint) {
+      reveals[i].classList.add('visible');
+    }
+  }
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+/* ========== SPARKLE PARTICLES ========== */
+(function createSparkles() {
+  var container = document.getElementById('sparkles');
+  if (!container) return;
+  for (var i = 0; i < 20; i++) {
+    var sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.animationDelay = Math.random() * 6 + 's';
+    sparkle.style.animationDuration = (4 + Math.random() * 4) + 's';
+    sparkle.style.width = (2 + Math.random() * 3) + 'px';
+    sparkle.style.height = sparkle.style.width;
+    container.appendChild(sparkle);
+  }
+})();
+
+/* ========== SMOOTH SCROLL FOR ANCHOR LINKS ========== */
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+
+
+</body></html>
